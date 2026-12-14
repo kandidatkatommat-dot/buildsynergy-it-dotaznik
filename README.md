@@ -1,3 +1,3 @@
-# BuildSynergy – postup nasadenia (dotazník pre IT)
+# BuildSynergy – postup nasazení (dotazník pro IT)
 
-Statická stránka s postupom nasadenia a poľami na pripomienky IT. Odpovede sa ukladajú len v prehliadači používateľa a odosielajú sa e-mailom (stiahnutý súbor alebo text).
+Statická stránka s postupem nasazení a poli pro připomínky IT. Odpovědi se ukládají jen v prohlížeči uživatele a odesílají se e-mailem (stažený soubor nebo text).

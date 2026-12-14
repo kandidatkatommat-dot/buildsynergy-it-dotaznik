@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildSynergy – postup nasadenia</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F2,#141518);--card:light-dark(#fff,#1d1f23);--ink:light-dark(#17191C,#ECE8E2);--mut:light-dark(#5d5a55,#a7a29a);--line:light-dark(#E4DFD8,#33363c);--brand:#F0A828;--good:light-dark(#2E7D5B,#5fbf94);--warn:light-dark(#C2571F,#e58a55);--info:light-dark(#3F5D74,#86a9c4);--code:light-dark(#f1eee9,#111215)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+header{background:#17191C;color:#F7F5F2;border-bottom:6px solid var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 28px;display:grid;gap:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+.lead{color:#d9d4cc;margin:12px 0 0;max-width:62ch}
+.prog{background:#24272c;border:1px solid #3a3d43;border-radius:2px;padding:16px}
+.prog b{font:500 34px/1 "IBM Plex Mono",monospace;color:var(--brand)}
+.prog small{display:block;color:#c9c3ba;margin-top:4px}
+.bars{display:grid;gap:6px;margin-top:14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px;color:#d9d4cc}
+.bar i{display:block;height:8px;background:#3a3d43;border-radius:1px;overflow:hidden}
+.bar i span{display:block;height:100%;background:var(--brand);width:0}
+.bar em{font:500 12px "IBM Plex Mono",monospace;font-style:normal;text-align:right}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px 0}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--card)}
+.scroll a:hover{border-color:var(--brand)}
+@media(max-width:900px){nav{position:static}}
+html{scroll-padding-top:72px}
+.who{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0 8px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:2px}
+.who p{margin:0;font-size:14px;color:var(--mut);flex:1 1 320px}
+.who b{color:var(--ink)}
+input,textarea,select{font:16px/1.4 "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:10px 12px;width:100%}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+textarea{min-height:88px;resize:vertical}
+section{margin:40px 0}
+h2{font-size:28px;font-weight:800;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 14px}
+.st{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:2px;padding:18px;margin:14px 0;display:grid;gap:12px}
+.st.done{border-left-color:var(--good)}.st.part{border-left-color:var(--brand)}
+.sh{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px;align-items:baseline}
+.n{font:500 18px "IBM Plex Mono",monospace;color:var(--brand)}
+h3{font-size:20px;font-weight:800}
+.body p{margin:0 0 8px}.body ul{margin:0 0 8px;padding-left:1.2em}.body li{margin:3px 0}
+.who-does{font-size:13px;color:var(--mut)}
+.open{display:inline-block;font-size:12px;font-weight:600;color:var(--warn);border:1px solid var(--warn);border-radius:2px;padding:0 6px;margin-left:4px}
+.pilot{display:inline-block;font-size:12px;font-weight:600;color:var(--warn);border:1px solid var(--warn);border-radius:2px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.qs{background:light-dark(#eef2f5,#1c252d);border-left:4px solid var(--info);border-radius:2px;padding:12px 14px}
+.qs b{display:block;font-size:14px;margin-bottom:4px}
+.qs ol{margin:0;padding-left:1.4em}.qs li{margin:4px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:2px;padding:12px;margin:0;overflow-x:auto;font:500 13.5px/1.5 "IBM Plex Mono",monospace;position:relative}
+.cp{display:flex;justify-content:flex-end;margin-top:-6px}
+.cp button{min-height:36px;padding:0 12px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+code{font:500 14px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.fb{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
+.fb>b{font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.meta{font-size:13px;color:var(--mut);min-height:1.3em}
+.meta.err{color:var(--warn)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:40px 0 60px;padding-top:20px;border-top:2px solid var(--ink)}
+button{font:600 16px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:2px;border:0;background:var(--brand);color:#17191C;cursor:pointer}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#state{font-size:14px;color:var(--mut)}
+#state.err{color:var(--warn)}
+@media(prefers-reduced-motion:no-preference){.bar i span{transition:width .3s}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div>
+  <h1>Postup nasadenia BuildSynergy krok za krokom</h1>
+  <p class="lead">Pri každom kroku je, čo sa robí, príkazy a otázky, na ktoré potrebujeme odpoveď. Pod krokom prosím zvoľte stav a napíšte pripomienku: či to u vás takto pôjde, čo treba inak, kto to rieši. Odpovede sa priebežne ukladajú vo vašom prehliadači; na konci ich stiahnite a pošlite nám. Podľa nich postup upravíme.</p>
+ </div>
+ <div class="prog" aria-live="polite"><b id="cnt">0 / 0</b><small>krokov s vašou odpoveďou</small><div class="bars" id="bars"></div></div>
+</div></header>
+<nav><div class="wrap scroll" id="nav"></div></nav>
+<main class="wrap">
+ <div class="who">
+  <p><b>Stav k 14. 12. 2026:</b> balík na nasadenie je hotový a overený v automatických testoch (zostavenie, migrácie, prihlásenie, záloha a obnova). Prvú označenú verziu na inštaláciu pripravíme po vašich odpovediach.</p>
+  <p>Stav „Súhlasím, takto to pôjde“ stačí tam, kde krok u vás funguje bez zmeny. Kde neviete, zvoľte „Zatiaľ neviem“ a napíšte, kto to vie. Kroky označené „nutné pre pilot“ potrebujeme vyjasniť ako prvé.</p>
+ </div>
+ <div id="steps"></div>
+ <section id="ostatne"><h2>Čokoľvek ďalšie</h2><p class="sub">Pripomienky, ktoré sa nehodia k žiadnemu kroku (prostredie, obmedzenia, kontakty).</p><div id="x0"></div></section>
+ <div class="foot"><button id="dl" type="button">Stiahnuť odpovede (.txt)</button><button id="copy" type="button" class="sec">Kopírovať ako text</button><button id="clr" type="button" class="sec">Vymazať odpovede</button><span id="state">Načítavam…</span></div>
+ <p class="sub">Hotové odpovede pošlite e-mailom osobe, od ktorej máte odkaz na túto stránku (priložený súbor alebo vložený text).</p>
+</main>
+<script>
+{
+// [id, pilot, nadpis, kto, telo (HTML, náš text), príkazy, otázky]
+const P=[
+ {k:'priprava',t:'1. Príprava prostredia',s:'Čo musí byť pripravené ešte pred inštaláciou.',x:[
+  [1,1,'Čo sa nasadzuje','informácia',
+   '<p>Jeden server s Dockerom a na ňom štyri kontajnery (súbor <code>deploy/compose.yml</code>):</p><ul><li><b>proxy</b> – Caddy 2: HTTPS (Let\'s Encrypt), <code>/v1/*</code> a <code>/health</code> → API, ostatné → web; jediný kontajner s portami 80 a 443 von.</li><li><b>web</b> – statická webová aplikácia.</li><li><b>api</b> – backend (Node 22, NestJS), <b>vždy len jedna kópia</b>.</li><li><b>db</b> – PostgreSQL 16, dáta vo zväzku <code>pgdata</code>.</li><li><b>migrate</b> – jednorazové úlohy (migrácie databázy, nastavenie hesla), nespúšťa sa trvalo.</li></ul><p>Web aj API bežia na jednej doméne. Mobilná aplikácia volá tú istú adresu (<code>https://&lt;doména&gt;/v1/…</code>). Trvalé dáta: <code>pgdata</code> (databáza), <code>uploads</code> (fotky k správam), <code>caddy_data</code> (certifikáty).</p>',
+   '',['Vyhovuje vám tento model (jeden server, Docker Compose), alebo máte vlastnú platformu (Kubernetes, spravované služby)?']],
+  [2,1,'Server','IT',
+   '<ul><li><b>OS:</b> Linux x86_64, odporúčame Ubuntu 24.04 LTS alebo Debian 12, s aktuálnymi bezpečnostnými záplatami.</li><li><b>Docker Engine 24+</b> s pluginom Docker Compose v2 (<code>docker compose version</code>).</li><li><b>Prostriedky pre pilot:</b> 2 vCPU, 4–8 GB RAM, 50 GB SSD (dáta polohy rastú s počtom ľudí) a miesto na zálohy.</li><li><b>Čas servera</b> synchronizovaný (NTP).</li></ul>',
+   '',['Chcete prevádzku u seba (vlastný server alebo virtuál), alebo u nás či u poskytovateľa v EÚ (VPS, spravovaná služba)?','Aký OS a virtualizácia, smieme používať Docker a Docker Compose? Kto server spravuje a aktualizuje?','Je k dispozícii server s uvedenými prostriedkami?','Potrebujete samostatné testovacie prostredie (staging) u seba, alebo stačí naše?']],
+  [3,1,'Databáza PostgreSQL 16','IT',
+   '<p>Predvolene dodávame databázu ako kontajner <code>db</code> spolu s aplikáciou. Ak máte vlastnú alebo spravovanú inštanciu PostgreSQL 16, aplikácia ju vie použiť (zálohy potom v režime <code>BACKUP_MODE=direct</code>).</p>',
+   '',['Máte vlastnú inštanciu PostgreSQL 16 (verzia, kto spravuje), alebo ju dodáme s aplikáciou? Spravovaná DB so zálohami, alebo vlastná?']],
+  [4,1,'Sieť a porty','IT',
+   '<ul><li>Verejná IP a z internetu otvorené <b>TCP 80 a 443</b> (UDP 443 pre HTTP/3 voliteľne). Port 80 je nutný na overenie Let\'s Encrypt a presmerovanie na HTTPS.</li><li><b>API musí byť dostupné z internetu</b> – telefóny v teréne posielajú polohu cez mobilné dáta.</li><li>Odchádzajúce HTTPS z API: <code>exp.host</code> (push notifikácie do telefónov cez Expo), <code>api.open-meteo.com</code> (počasie), <code>api.mapy.com</code> (trasy, len s kľúčom), <code>acme-v02.api.letsencrypt.org</code>, registre Dockeru a npm pri zostavení a aktualizácii.</li><li>Z prehliadačov používateľov (web): mapové podklady <code>*.tile.openstreetmap.org</code>, výpočet trasy <code>router.project-osrm.org</code> a písma <code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>.</li><li>Ak je pred serverom ďalšia proxy alebo WAF, treba v <code>compose.yml</code> nastaviť <code>TRUST_PROXY</code> na počet proxy (viac by umožnilo podvrhnúť IP).</li></ul>',
+   '',['Je u vás možná verejná IP, reverzná proxy, firewall, WAF? Aké pravidlá platia pre otvorené porty a odchádzajúce spojenia?','Používate VPN alebo obmedzenie podľa IP pre webovú administráciu? (API musí ostať dostupné z internetu kvôli telefónom, obmedziť sa dá len web.)']],
+  [5,1,'Doména a DNS','IT',
+   '<p>DNS záznam A/AAAA na server, napríklad <code>app.buildsynergy.cz</code> (web aj API) a voliteľne <code>api.buildsynergy.cz</code> (ten istý server, pre mobil).</p>',
+   '',['Je doména buildsynergy.cz potvrdená? Kto spravuje DNS a kedy vie záznamy založiť?']],
+  [6,0,'HTTPS certifikát','IT',
+   '<ul><li><b>Predvolene Let\'s Encrypt</b> – automaticky a zadarmo, stačí DNS na server a otvorené porty 80 a 443. Certifikáty sa obnovujú samé.</li><li><b>Firemný certifikát:</b> do <code>deploy/certs/</code> uložiť <code>fullchain.pem</code> a <code>privkey.pem</code>, pripojiť zväzok <code>./certs:/certs:ro</code> do <code>proxy</code> a v <code>deploy/Caddyfile</code> doplniť <code>tls /certs/fullchain.pem /certs/privkey.pem</code>.</li></ul>',
+   '',['Let\'s Encrypt, alebo váš firemný certifikát?']]]},
+ {k:'instalacia',t:'2. Prvá inštalácia',s:'Spúšťa IT na serveri, my sme na telefóne alebo pri tom.',x:[
+  [7,1,'Stiahnutie aplikácie','IT + my',
+   '<p>Server sa inštaluje vždy z <b>označenej verzie</b> (napr. <code>v0.1.0</code>), nie z vývojovej vetvy. Prvú verziu ešte len označíme. Repozitár je súkromný na GitHube, prístup pre vás nastavíme.</p>',
+   'sudo git clone --branch v0.1.0 <adresa repozitára, pošleme> /opt/buildsynergy\ncd /opt/buildsynergy/deploy',
+   ['Vyhovuje stiahnutie z GitHubu (dostanete prístup), alebo chcete hotové obrazy z registra (dnes ešte nie je zapojené)?']],
+  [8,1,'Konfigurácia (.env)','IT',
+   '<p>Tajné hodnoty sú len v súbore <code>.env</code> na serveri, mimo gitu. Povinné sú <code>SITE_ADDRESS</code> (doména), <code>ACME_EMAIL</code> (e-mail pre certifikát), <code>POSTGRES_PASSWORD</code> a <code>JWT_SECRET</code> (aspoň 32 znakov), ďalej <code>BS_VERSION</code> (verzia) a voliteľne <code>MAPY_API_KEY</code>, <code>APP_TIMEZONE</code> (predvolene Europe/Prague) a <code>JWT_TTL</code> (platnosť prihlásenia, predvolene 12 h). Popis premenných je priamo v <code>.env.example</code>.</p><p>Pevne v <code>compose.yml</code> (nemeniť): <code>NODE_ENV=production</code>, <code>TRUST_PROXY=1</code>, <code>UPLOAD_DIR</code>, <code>DATABASE_URL</code>. Vývojové prihlásenie sa v produkcii zapnúť nedá.</p>',
+   'sudo cp .env.example .env && sudo chmod 600 .env\nopenssl rand -hex 32   # → POSTGRES_PASSWORD\nopenssl rand -hex 48   # → JWT_SECRET\nsudo nano .env',
+   ['Kam uložíte kópiu tajných hodnôt z .env mimo servera (aby sa dal server obnoviť)?']],
+  [9,1,'Zostavenie aplikácie','IT',
+   '<p>Kontrola konfigurácie a zostavenie obrazov priamo na serveri trvá 5–10 minút.</p>',
+   'sudo docker compose config --quiet\nsudo docker compose --profile tools build',[]],
+  [10,1,'Databáza a migrácie','IT',
+   '<p>Najprv sa spustí databáza, potom samostatným krokom migrácie. Migrácie sa nikdy nespúšťajú automaticky pri štarte API.</p>',
+   'sudo docker compose up -d --wait db\nsudo docker compose run --rm migrate',[]],
+  [11,1,'Spustenie a kontrola','IT',
+   '<p>Po spustení musia byť služby v stave <code>healthy</code> a adresa <code>/health</code> musí vrátiť <code>{"status":"ok"}</code>. Odpoveď <code>503</code> znamená, že API beží, ale nevidí databázu.</p>',
+   'sudo docker compose up -d --wait\nsudo docker compose ps\ncurl -fsS https://app.buildsynergy.cz/health',[]],
+  [12,1,'Prvý administrátor','IT + my',
+   '<p>Dočasný postup, kým nepribudne skript na založenie admina: jeden SQL príkaz vloží používateľa s rolou ADMIN, potom mu skript nastaví e-mail a heslo (heslo sa zadá 2× bez zobrazenia). Politika hesla: 10–200 znakov, aspoň 3 zo 4 skupín znakov alebo aspoň 14 znakov. Po 5 neúspešných pokusoch na jeden e-mail (alebo 20 z jednej IP) sa prihlásenie na 15 minút zablokuje. Zmenu zabudnutého hesla dnes robí správca týmto istým skriptom – obnova hesla e-mailom zatiaľ nie je.</p><p>Zakladanie ďalších zamestnancov a účtov priamo v aplikácii zatiaľ nie je<span class="open">otvorené</span> – dovtedy rovnaký postup s rolou <code>SITE_MANAGER</code> (stavbyvedúci) alebo <code>WORKER</code>.</p>',
+   'echo "INSERT INTO users (id, name, title, role) VALUES (\'admin-1\', \'Jan Novák\', \'Správce systému\', \'ADMIN\');" \\\n  | sudo docker compose exec -T db sh -c \'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"\'\nsudo docker compose run --rm migrate npm run user:set-password -- --user-id admin-1 --email jan.novak@firma.cz',
+   ['Kto bude prvý administrátor v produkcii? Kto zakladá a ruší účty (HR, IT)? Napojenie na adresár zamestnancov?','Pravidlá hesiel (dĺžka, expirácia), zámok po neúspešných pokusoch, obnova hesla e-mailom: máte SMTP alebo odosielací e-mail?']],
+  [13,1,'Prihlásenie používateľov','my + firma',
+   '<p>Web aj mobil sa prihlasujú e-mailom a heslom (účty zakladá správca, krok 12). Firemné prihlásenie (Microsoft 365 / Entra ID, Google) ani dvojfázové overenie zatiaľ nie sú, boli by samostatnou úpravou. Registrácia telefónu jednorazovým kódom od stavbyvedúceho je navrhnutá v databáze, ale v aplikácii ešte nie je.</p>',
+   '',['Ako sa majú prihlasovať kancelárski používatelia vo webe? E-mail a heslo, alebo firemné prihlásenie? Vyžadujete dvojfázové overenie?','Ako sa prihlásia robotníci do mobilu? E-mail a heslo, alebo jednorazový kód od stavbyvedúceho? Majú robotníci firemné e-maily?']]]},
+ {k:'mobil',t:'3. Telefóny a mobilná aplikácia',s:'Distribúcia aplikácie a účty u služieb.',x:[
+  [14,1,'Telefóny robotníkov','firma',
+   '<p>Aplikácia posiela polohu aj na pozadí, preto potrebuje povolenie polohy „Vždy“ a vypnutú optimalizáciu batérie.</p>',
+   '',['Firemné, alebo súkromné telefóny? Android / iPhone, pomer, minimálna verzia systému?','Používate MDM (Intune a pod.)? Smieme aplikáciu distribuovať cez neho, alebo len cez App Store / Google Play?','Dá sa na firemných telefónoch povoliť poloha „Vždy“ a vypnúť optimalizácia batérie?']],
+  [15,0,'Účty u služieb','firma',
+   '<p>Aplikácia má identifikátor <code>cz.buildsynergy.app</code>. <b>Už založené:</b> organizácia <code>buildsynergy.cz</code> v Expo (zostavenie a aktualizácie aplikácie) a projekt vo Firebase (push notifikácie). <b>Chýba:</b> Apple Developer Program (99 USD ročne, firemná registrácia potrebuje D-U-N-S) a Google Play Console (25 USD jednorazovo). Bez účtu Apple nejde aplikácia pre iPhone ani testovanie cez TestFlight.</p>',
+   '',['Kto za firmu založí Apple Developer Program (D-U-N-S) a Google Play Console a kedy? Potrebujeme prístup (Admin alebo Editor).','Na čí účet majú byť Expo, Firebase, Google Cloud a Mapy.com prevedené alebo vedené (platobný účet)?','Máte firemného správcu hesiel pre kľúče a tajné údaje (Bitwarden, 1Password, KeePass)?']]]},
+ {k:'prevadzka',t:'4. Prevádzka',s:'Zálohy, dohľad a aktualizácie po spustení.',x:[
+  [16,1,'Zálohy a obnova','IT',
+   '<ul><li><code>deploy/backup.sh</code> zálohuje databázu (<code>pg_dump</code>) a prílohy; spúšťať denne cez cron.</li><li>Cieľ <code>/var/backups/buildsynergy</code>: denné za posledných 14 dní, mesačné za 12 mesiacov. Každá záloha sa po zápise skontroluje.</li><li><b>Kópia mimo servera je nutná</b> (iný stroj alebo úložisko, ideálne šifrovane). Zálohy obsahujú osobné údaje.</li><li>Skúšku obnovy do vedľajšej databázy odporúčame raz za štvrťrok, produkcia beží ďalej.</li></ul>',
+   '# cron (root): denne o 02:30\n30 2 * * *  /opt/buildsynergy/deploy/backup.sh >> /var/log/buildsynergy-backup.log 2>&1\n\n# skúška obnovy do vedľajšej databázy\nsudo deploy/restore.sh /var/backups/buildsynergy/daily/db-….dump --target-db restore_check --yes',
+   ['Kto zálohuje, ako často, kam ide kópia mimo servera a kto vyskúša obnovu?','Ako dlho držať denné a mesačné zálohy, aby zmazané polohy neostávali v zálohách dlhšie, než dovolí DPO? (návrh: mesačné najviac 12 mesiacov)']],
+  [17,0,'Dohľad a logy','IT',
+   '<ul><li>Stav: <code>docker compose ps</code>; dostupnosť zvonku <code>GET https://&lt;doména&gt;/health</code> každú minútu z vášho monitoringu.</li><li>Logy: <code>docker compose logs -f api</code>. Logy API neobsahujú heslá ani tokeny, prístupový log proxy je vypnutý.</li><li>Rotácia logov Dockeru v <code>/etc/docker/daemon.json</code>: <code>{"log-driver":"local","log-opts":{"max-size":"20m","max-file":"5"}}</code>.</li><li>Služby sa po reštarte servera spustia samy (<code>systemctl enable docker</code>).</li></ul>',
+   '',['Máte vlastný nástroj na dohľad (Zabbix, Grafana, Uptime Kuma…)? Kam máme posielať dostupnosť a logy?']],
+  [18,0,'Aktualizácia na novú verziu','IT + my',
+   '<p>Produkcia beží vždy z označenej verzie. Postup: záloha → nová verzia → zostavenie → <b>migrácie vždy pred štartom nového API</b> → reštart (výpadok API desiatky sekúnd). API vždy len v jednej kópii. Návrat k predchádzajúcej verzii: predchádzajúca verzia a obnova zálohy, ak nová verzia menila databázu.</p>',
+   'cd /opt/buildsynergy\nsudo deploy/backup.sh\nsudo git fetch --tags && sudo git checkout v0.2.0\ncd deploy && sudo nano .env          # BS_VERSION=v0.2.0\nsudo docker compose --profile tools build\nsudo docker compose run --rm migrate\nsudo docker compose up -d --wait\ncurl -fsS https://app.buildsynergy.cz/health',
+   ['Kedy smieme nasadzovať nové verzie (okná údržby) a kto ich schvaľuje?']]]},
+ {k:'gdpr',t:'5. Bezpečnosť a GDPR',s:'Pre IT a zodpovednú osobu (DPO).',x:[
+  [19,1,'Osobné údaje a poloha','DPO',
+   '<p>Poloha zamestnancov a dochádzka sú osobné údaje.</p>',
+   '',['Kto u vás rieši GDPR (DPO)? Treba posúdenie vplyvu (DPIA)? Súhlas zamestnancov, alebo oprávnený záujem?','Musia dáta ostať v ČR / EÚ? Zmluvné požiadavky (spracovateľská zmluva)?']],
+  [20,1,'Mazanie starých polôh (retencia)','DPO + IT',
+   '<p><b>Predvolené pravidlo, kým ho DPO nepotvrdí:</b> surové body polohy sa mažú až po uzavretí roka a len za uzamknuté dni (uzávierka mesiaca); dĺžka sa dá skrátiť na N dní. Východzí bod pracovnej cesty a poloha SOS sa vynulujú spolu s bodmi. Upozornenia (napr. „mimo stavby“) sa anonymizujú, nemažú. Schválenia, denné súčty, voľno a audit ostávajú.</p><p><b>Dnes aplikácia nič automaticky nemaže.</b> Mazanie pripravujeme podľa tohto pravidla; ostré mazanie bude vypnuté, kým ho DPO nepotvrdí.</p><p>Pri ukončení prevádzky <code>docker compose down -v</code> zmaže aj dáta – predtým záverečná záloha.</p>',
+   '',['Súhlasí DPO s predvoleným pravidlom? Ak nie, ako dlho držať surové body polohy (do uzavretia roka, alebo N dní, napr. 30–90)? Smie po lehote ostať len súhrn „na stavbe / mimo“?','Ako dlho držať evidenciu pracovnej doby (denné súčty, schválenia, poznámky) a audit? Dovtedy nič z toho nemažeme.','Platí pre polohu pri SOS a východzí bod cesty (zaokrúhlený na ~10 m) rovnaká lehota ako pre body polohy?','Kto smie spustiť uzavretie roka a zapnúť ostré mazanie (HR, admin, IT)? Kto podpisuje protokol o výmaze?']],
+  [21,0,'Bezpečnostné požiadavky','IT',
+   '<p>Proxy nastavuje hlavičky zabezpečenia (CSP, HSTS), prihlásenie má limity pokusov, heslá sú uložené len ako hash, logy API neobsahujú heslá ani tokeny. Port databázy ani API nie je vonku otvorený, všetko ide cez proxy.</p>',
+   '',['Máte požiadavky na penetračný test, audit alebo pravidlá pre dodávateľov?']]]},
+ {k:'napojenie',t:'6. Napojenie a termíny',s:'Ostatné systémy a pilot.',x:[
+  [22,1,'KARAT (mzdy) a ďalšie systémy','firma',
+   '<p>Export dochádzky do KARATu je pripravený ako kontrola nanečisto; samotné napojenie je samostatná úloha podľa odpovedí.</p>',
+   '',['Kto za firmu rieši napojenie na KARAT, kde KARAT beží (u vás / cloud) a akým spôsobom sa importuje dochádzka a dovolenka (súbor, API, databáza)?','Ďalšie systémy, s ktorými počítať (ERP, adresár zamestnancov, kalendár sviatkov)?']],
+  [23,1,'Termín pilota','firma',
+   '<p>Pilot = obmedzený počet ľudí na vybraných stavbách, kým sa overí mobil aj dochádzka.</p>',
+   '',['Kedy je realistický pilot (počet ľudí, ktoré stavby) a kto za firmu bude testovať?']]]}
+];
+const STV=[['','— vyberte stav —'],['ok','Súhlasím, takto to pôjde'],['inak','Treba inak – viď pripomienku'],['neviem','Zatiaľ neviem'],['ne','Netýka sa nás']];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fb=n=>`<div class="fb"><b>Vaša odpoveď k tomuto kroku</b><div class="row"><label><span class="meta">Stav</span><select id="s${n}" aria-label="Stav kroku ${n}">${STV.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>
+<label><span class="meta">Pripomienka / odpovede na otázky</span><textarea id="t${n}" aria-label="Pripomienka ku kroku ${n}" placeholder="Či to u vás takto pôjde, čo treba inak, kto to rieši"></textarea></label></div><div class="meta" id="m${n}"></div></div>`;
+const step=x=>{const[n,p,t,kto,body,cmd,qs]=x;return `<article class="st" id="k-${n}"><div class="sh"><span class="n">${n}</span><div><h3>${esc(t)}${p?'<span class="pilot">nutné pre pilot</span>':''}</h3><div class="who-does">Kto: ${esc(kto)}</div></div></div>
+<div class="body">${body}</div>${cmd?`<pre id="c${n}">${esc(cmd)}</pre><div class="cp"><button type="button" data-c="${n}">Kopírovať príkazy</button></div>`:''}
+${qs.length?`<div class="qs"><b>Otázky pre vás</b><ol>${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>`:''}${fb(n)}</article>`};
+document.getElementById('steps').innerHTML=P.map(f=>`<section id="${f.k}"><h2>${esc(f.t)}</h2><p class="sub">${esc(f.s)}</p>${f.x.map(step).join('')}</section>`).join('');
+document.getElementById('x0').innerHTML=`<article class="st" id="k-0">${fb(0)}</article>`;
+document.getElementById('nav').innerHTML=P.map(f=>`<a href="#${f.k}">${esc(f.t)}</a>`).join('')+'<a href="#ostatne">Ostatné</a>';
+const ALL=[...P.flatMap(f=>f.x.map(x=>x[0])),0];
+const STEPS=ALL.filter(n=>n);
+const data={};
+const fmt=iso=>{try{return new Date(iso).toLocaleString('sk-SK',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+const answered=d=>d&&(d.stav||(d.text||'').trim());
+const dirty={},timers={},busy={},queued={};
+function paint(n){const d=data[n]||{},el=document.getElementById('k-'+n);if(!el)return;
+ const s=document.getElementById('s'+n),t=document.getElementById('t'+n),m=document.getElementById('m'+n);
+ if(document.activeElement!==s&&!dirty[n])s.value=d.stav||'';
+ if(document.activeElement!==t&&!dirty[n])t.value=d.text||'';
+ el.classList.toggle('done',!!(d.stav&&d.stav!=='neviem'));el.classList.toggle('part',d.stav==='neviem'||(!d.stav&&!!(d.text||'').trim()));
+ if(!m.classList.contains('err'))m.textContent=d.at?`Uložené ${fmt(d.at)}`:'';}
+function progress(){const done=STEPS.filter(n=>answered(data[n])).length;document.getElementById('cnt').textContent=`${done} / ${STEPS.length}`;
+ document.getElementById('bars').innerHTML=P.map(f=>{const ns=f.x.map(x=>x[0]),d=ns.filter(n=>answered(data[n])).length;return `<div class="bar"><span>${esc(f.t.replace(/^\d+\.\s*/,''))}</span><i><span style="width:${Math.round(d/ns.length*100)}%"></span></i><em>${d}/${ns.length}</em></div>`}).join('');}
+progress();
+const KEY='bs-it-dotaznik-v1';
+let canStore=true;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){canStore=false;return false}}
+function save(n){const m=document.getElementById('m'+n);
+ const doc={stav:document.getElementById('s'+n).value,text:document.getElementById('t'+n).value,at:new Date().toISOString()};
+ data[n]=doc;dirty[n]=false;
+ if(persist()){m.classList.remove('err');paint(n)}else{m.classList.add('err');m.textContent='Prehliadač nedovolil uložiť – pred zatvorením stránky si odpovede stiahnite.'}
+ progress()}
+ALL.forEach(n=>{const s=document.getElementById('s'+n),t=document.getElementById('t'+n);
+ s.addEventListener('change',()=>{dirty[n]=true;save(n)});
+ t.addEventListener('input',()=>{dirty[n]=true;clearTimeout(timers[n]);timers[n]=setTimeout(()=>save(n),1200)});
+ t.addEventListener('blur',()=>{if(dirty[n]){clearTimeout(timers[n]);save(n)}});});
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('c'+b.dataset.c).textContent);b.textContent='Skopírované'}catch(e){b.textContent='Kopírovanie nepovolené'}}));
+const state=document.getElementById('state');
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);for(const k in o){const n=Number(k);if(ALL.includes(n)&&o[k]&&typeof o[k]==='object')data[n]={stav:String(o[k].stav||''),text:String(o[k].text||''),at:String(o[k].at||'')}}}}catch(e){canStore=false}
+ALL.forEach(paint);progress();
+state.textContent=canStore?'Odpovede sa ukladajú len vo vašom prehliadači. Na konci ich stiahnite alebo skopírujte a pošlite nám e-mailom.':'Prehliadač nedovoľuje ukladanie – odpovede si pred zatvorením stránky stiahnite alebo skopírujte.';
+if(!canStore)state.classList.add('err');
+const lab=Object.fromEntries(STV);
+const asText=()=>`BuildSynergy – pripomienky IT k postupu nasadenia (${new Date().toLocaleString('sk-SK')})\n\n`+P.map(f=>`${f.t}\n`+f.x.map(x=>{const d=data[x[0]]||{};return `${x[0]}. ${x[2]}\n   Stav: ${d.stav?lab[d.stav]:'—'}\n   Pripomienka: ${(d.text||'—').trim()}`}).join('\n')).join('\n\n')+`\n\nOstatné: ${((data[0]||{}).text||'—').trim()}\n`;
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(asText());state.textContent='Skopírované do schránky – vložte do e-mailu.'}catch(e){state.textContent='Kopírovanie prehliadač nepovolil – použite stiahnutie súboru.'}});
+document.getElementById('dl').addEventListener('click',()=>{
+ const b=new Blob([asText()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download='buildsynergy-pripomienky-IT.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ state.textContent='Súbor stiahnutý – priložte ho k e-mailu.'});
+document.getElementById('clr').addEventListener('click',()=>{
+ const c=document.getElementById('clr');if(c.dataset.ok!=='1'){c.dataset.ok='1';c.textContent='Naozaj vymazať všetko?';setTimeout(()=>{c.dataset.ok='';c.textContent='Vymazať odpovede'},4000);return}
+ ALL.forEach(n=>{delete data[n];document.getElementById('s'+n).value='';document.getElementById('t'+n).value='';document.getElementById('m'+n).textContent='';const el=document.getElementById('k-'+n);el.classList.remove('done','part')});
+ try{localStorage.removeItem(KEY)}catch(e){}progress();c.dataset.ok='';c.textContent='Vymazať odpovede';state.textContent='Odpovede vymazané.'});
+}
+</script>
+</body>
+</html>
